@@ -3,10 +3,11 @@
 An end-to-end analytics project on annual financial statements of 12 large companies: raw CSV → data quality checks → star schema in **BigQuery SQL** → validated metrics → a 4-page **Looker Studio** dashboard.
 
 **Live dashboard:** [Open dashboard](https://datastudio.google.com/reporting/6904f2aa-746a-46b1-b727-096703936afa)
-*(Make sure sharing is set to "Anyone with the link can view".)*
 
-![Dashboard overview](images/01_overview.png)
-<!-- [ISI] Add screenshots of each page to /images and update the file names -->
+![Dashboard Overview](images/overview.png)
+![Dashboard Profitability and Efficiency](images/profitibility andefficiency.png)
+![Dashboard Risk and Cash Flow](images/risk and cash flow.png)
+![Dashboard Methodology and Data Quality](images/methodology.png)
 
 ---
 
@@ -22,7 +23,7 @@ An end-to-end analytics project on annual financial statements of 12 large compa
 
 | Item | Detail |
 |---|---|
-| Source | [ISI] dataset name, link, and license |
+| Source | Financial Statements of Major Companies(2009-2023), link: https://www.kaggle.com/datasets/rish59/financial-statements-of-major-companies2009-2023|
 | Size | 161 rows × 23 columns; one row per company-year |
 | Companies | Apple, Microsoft, Alphabet, Amazon, NVIDIA, Intel, PayPal, AIG, Barclays, McDonald's, PG&E, Sears Holdings |
 | Coverage | 2009–2023. Trend analysis uses **2009–2022** (159 rows); 2023 contains only Microsoft and NVIDIA |
@@ -63,28 +64,17 @@ Row count is 161 at every layer (checked automatically).
 .
 ├── README.md
 ├── data/
-│   └── Financial_Statements.csv        # [ISI] if the license allows
+│   └── Financial_Statements.csv        
 ├── sql/
-│   ├── 01_verify_load.sql
-│   ├── 02_data_quality_checks.sql
-│   ├── 03_staging_view.sql
-│   ├── 04_star_schema.sql
-│   ├── 05_metrics_view.sql
-│   ├── 06_analysis_queries.sql          # sector profitability, ROE ranking, CAGR, DuPont, ...
-│   ├── 07_warning_signals.sql
-│   ├── 08_dash_metrics_view.sql
-│   ├── 09_validation_checks.sql         # 26 automated checks
-│   ├── 10_data_quality_log.sql
-│   └── 11_spot_check_log.sql
-├── images/                              # dashboard screenshots
+│   ├── analisis.sql
+├── images/                              
 └── docs/
-    └── dashboard.pdf                    # PDF export of the 4 pages
-```
+    └── dashboard.pdf                    
 
 ## 6. How to reproduce
 
 1. Create a BigQuery dataset (e.g. `finance_analysis`) and upload the CSV as table `financials` (use snake_case column names).
-2. Replace the project/dataset name in the scripts, then run `sql/01` … `sql/11` in order.
+2. Replace the project/dataset name in the scripts, then run `sql/analisis` in order.
 3. In Looker Studio, connect `dash_metrics` plus the `rpt_*`, `warning_signals_v2`, `data_quality_log`, `spot_check_log` and `validation_results` tables.
 
 ## 7. Data quality and validation
@@ -101,8 +91,7 @@ Row count is 161 at every layer (checked automatically).
 | Barclays gross profit equals revenue; EBITDA is 0 | Excluded from gross margin and EBITDA analysis |
 | Net profit margin does not match net income ÷ revenue for 5 Barclays rows | Flagged |
 
-**Spot check against filings.** Sample of company-years compared with Form 10-K / 20-F: Apple, Microsoft, Amazon, NVIDIA, Sears Holdings and Barclays matched (Barclays after GBP → USD conversion).
-<!-- [ISI] Update this line once the remaining companies are checked (Alphabet, Intel, PayPal, AIG, McDonald's, PG&E). -->
+**Spot check against filings.** Sample of company-years compared with Form 10-K / 20-F: Apple, Microsoft, Amazon, NVIDIA, Alphabet, Intel, PayPal, AIG, McDonald's, PG&E, Sears Holdings and Barclays matched (Barclays after GBP → USD conversion).
 
 ## 8. Key findings (2009–2022)
 
@@ -152,4 +141,4 @@ SQL (CTEs, window functions, `QUALIFY`, views, star schema), data profiling and 
 
 ## Author
 
-[ISI] Your name · [LinkedIn](https://www.linkedin.com/) · [Email]
+Liska Kurnia Angelina · [LinkedIn](https://www.linkedin.com/in/liskakurnia18) · [Email](liskakurniaangelina@gmail.com)
