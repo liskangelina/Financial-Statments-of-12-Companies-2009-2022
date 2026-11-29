@@ -70,6 +70,7 @@ Row count is 161 at every layer (checked automatically).
 ├── images/                              
 └── docs/
     └── dashboard.pdf                    
+```
 
 ## 6. How to reproduce
 
