@@ -4,7 +4,10 @@ An end-to-end analytics project on annual financial statements of 12 large compa
 
 **Live dashboard:** [Open dashboard](https://datastudio.google.com/reporting/6904f2aa-746a-46b1-b727-096703936afa)
 
-![Dashboard Overview](docs/Financial_statements_dashboard.pdf)
+![Overview](images/overview.png)
+![Profitability and Efficiency](images/profitibility-and-efficiency.png)
+![Risk and Cash Flow](images/risk-and-cashflow.png)
+![Methodology and Data Quality](images/methodology.png)
 
 ---
 
