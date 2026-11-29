@@ -1,1 +1,0 @@
-# Financial-Statments-of-12-Companies-2009-2022
